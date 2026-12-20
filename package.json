@@ -1,0 +1,22 @@
+{
+  "name": "herdr-minimax-code",
+  "version": "0.1.0",
+  "description": "Cross-platform Herdr plugin that reports MiniMax Code (mcode) lifecycle state via process-tree pane resolution.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "status": "node scripts/plugin.mjs status"
+  },
+  "keywords": [
+    "herdr",
+    "herdr-plugin",
+    "minimax",
+    "minimax-code",
+    "mcode",
+    "windows"
+  ]
+}

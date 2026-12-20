@@ -1,0 +1,52 @@
+id = "tastypear.minimax-code"
+name = "MiniMax Code"
+version = "0.1.0"
+min_herdr_version = "0.9.2"
+description = "Cross-platform MiniMax Code (mcode) integration for Herdr with process-tree pane resolution (supports multiple instances in the same cwd and agent-shim)."
+platforms = ["linux", "macos", "windows"]
+
+# Automatically install/update the managed user hook in ~/.minimax/hooks.json
+# on `herdr plugin install`. Shown in the interactive install preview first.
+# Uses pure Node.js (no .ps1, .cmd, or bash).
+[[build]]
+command = ["node", "scripts/plugin.mjs", "install-hook"]
+
+# On Herdr server startup, keep the managed runtime copy in sync after updates
+# (respects explicit `uninstall-hook` and never re-enables behind your back).
+[[startup]]
+command = ["node", "scripts/plugin.mjs", "sync"]
+
+[[actions]]
+id = "install-hook"
+title = "Install or update MiniMax Code hook"
+description = "Copy runtime files to ~/.minimax/herdr-mcode and merge hook entries into ~/.minimax/hooks.json"
+contexts = ["workspace", "global"]
+command = ["node", "scripts/plugin.mjs", "install-hook"]
+
+[[actions]]
+id = "uninstall-hook"
+title = "Uninstall MiniMax Code hook"
+description = "Remove only this plugin's entries from ~/.minimax/hooks.json and remove the managed runtime copy"
+contexts = ["workspace", "global"]
+command = ["node", "scripts/plugin.mjs", "uninstall-hook"]
+
+[[actions]]
+id = "status"
+title = "Show MiniMax Code integration status"
+description = "Print hook installation state, managed version, runtime paths, and debug flag status"
+contexts = ["workspace", "global"]
+command = ["node", "scripts/plugin.mjs", "status"]
+
+[[actions]]
+id = "toggle-debug"
+title = "Toggle MiniMax Code hook debug log"
+description = "Enable or disable JSONL debug logging under ~/.minimax/v2/hook-data/user/herdr-mcode/debug.log"
+contexts = ["workspace", "global"]
+command = ["node", "scripts/plugin.mjs", "toggle-debug"]
+
+[[actions]]
+id = "start"
+title = "Start MiniMax Code in a new pane"
+description = "Split a new pane beside the active one and launch `mcode`"
+contexts = ["workspace", "pane"]
+command = ["node", "scripts/plugin.mjs", "start"]
